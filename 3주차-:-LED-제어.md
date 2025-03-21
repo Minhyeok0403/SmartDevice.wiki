@@ -122,6 +122,10 @@ void loop() {
   delay(1000);
 }
 ```
+결과   
+
+https://github.com/user-attachments/assets/d1921e46-1ba8-4ba4-a541-b1814d2926f7
+
 ## 2. 버튼 제어 1
 버튼 입력을 통해 LED를 제어하는 실습 진행.   
 
@@ -153,6 +157,12 @@ void loop() {
   digitalWrite(ledPin, buttonState);
 }
 ```
+결과   
+
+https://github.com/user-attachments/assets/a864e4e3-7ddc-48d7-8b21-9fd751dca4bc
+
+
+
 ## 3. 버튼 제어 2
 2. 버튼 제어 1 실습의 반대로 실행하도록 하는 버튼 제어를 하는 실습 진행.
 
@@ -183,4 +193,13 @@ void loop() {
   buttonState = digitalRead(buttonPin);
   digitalWrite(ledPin, !buttonState); // 버튼 상태 반전하여 LED ON/OFF
 }
-```
+```   
+결과   
+
+https://github.com/user-attachments/assets/98ae1264-8b43-49a1-8558-d9711ecf90cf
+
+# 실습 이후
+* ESP32 보드와 PC간 케이블 연결 재차 확인.  
+→ 지난 주차 개발환경 설치 당시 겪었던 오류를 다시 한 번 겪게 됨. 코드에 문제가 없지만, 업로드가 되지 않는 현상 발생.   
+→ 이미 한 번 겪었던 실수 였기에 경험을 바탕으로 빠르게 문제를 해결할 수 있었음.
+* 버튼 상태를 반전하기 위한 코드가 `!buttonState`라는 것을 알게 됨.
