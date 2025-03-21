@@ -172,6 +172,7 @@ void loop() {
 ```
 const int ledPin = 4;
 const int buttonPin = 33;
+int buttonState = 0;
 
 void setup() {
   pinMode(ledPin, OUTPUT);
@@ -179,7 +180,7 @@ void setup() {
 }
 
 void loop() {
-  int buttonState = digitalRead(buttonPin); // 버튼 상태 읽기
+  buttonState = digitalRead(buttonPin);
   digitalWrite(ledPin, !buttonState); // 버튼 상태 반전하여 LED ON/OFF
 }
 ```
