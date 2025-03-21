@@ -28,8 +28,15 @@
 ## 1. LED 제어
 ESP32의 디지털 출력을 이용하여 LED를 켜고 끄는 실습 진행.   
 
-<img src="https://github.com/user-attachments/assets/e733a15e-3f9e-436c-a3af-0642637bc256" width="800"/>
+<img src="https://github.com/user-attachments/assets/e733a15e-3f9e-436c-a3af-0642637bc256" width="800"/>   
 
+🔹 회로 연결
+* LED 모듈
+  * S(신호): D4
+  * VCC(전원): 3.3V
+  * GND(접지): GND  
+
+### ✨실습 코드✨
 ```
 const int ledPin = 4; // D4 핀에 LED 연결
 
@@ -49,7 +56,17 @@ void loop() {
 
 <img src="https://github.com/user-attachments/assets/2c41eee2-e69e-4a91-9627-331c25a528bd" width="800"/>
 
+🔹 회로 연결
+* LED 모듈
+  * S: D4
+  * VCC: 3.3V
+  * GND: GND
+* 버튼 모듈
+  * S: D33
+  * VCC: 3.3V
+  * GND: GND   
 
+### ✨실습 코드✨
 ```
 const int ledPin = 4;
 const int buttonPin = 33;
@@ -70,6 +87,17 @@ void loop() {
 
 <img src="https://github.com/user-attachments/assets/2c41eee2-e69e-4a91-9627-331c25a528bd" width="800"/>
 
+🔹 회로 연결
+* LED 모듈
+  * S: D4
+  * VCC: 3.3V
+  * GND: GND
+* 버튼 모듈
+  * S: D33
+  * VCC: 3.3V
+  * GND: GND  
+
+### ✨실습 코드✨
 ```
 const int ledPin = 4;
 const int buttonPin = 33;
