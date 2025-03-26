@@ -1,4 +1,16 @@
-PWM 실습
+# 실습 내용 및 과정
+> 아날로그 출력(PWM) 및 입력(ADC)을 활용하여 LED 밝기를 조절하는 실습 수행
+## PWM 실습
+> PWM 출력을 이용하여 LED 밝기를 조절하는 실습.
+
+### 🔹 회로 연결
+* LED 모듈
+    * S: D4
+    * VCC: 3.3V
+    * GND: GND  
+
+<img src="https://github.com/user-attachments/assets/da18ed5b-d2ac-43c9-a141-bb639925f76b" width="800"/><br>
+
 ```
 const int potPin = 34;     // 가변저항이 연결된 핀
 const int ledPin = 4;      // LED가 연결된 핀
@@ -15,7 +27,22 @@ void loop() {
   delay(10);
 }
 ```
-가변저항 실습
+## 가변 저항 실습
+
+> 가변 저항 값 입력을 이용하여 LED 밝기를 조절하는 실습.
+
+### 🔹 회로 연결
+* LED 모듈
+    * S: D4
+    * VCC: 3.3V
+    * GND: GND
+* 가변 저항 모듈
+    * S: D34
+    * VCC: 3.3V
+    * GND: GND  
+
+<img src="https://github.com/user-attachments/assets/bff62f7d-f9f8-474e-a9e9-4b6fcbafd44a" width = "800" > <br> 
+
 ```
 const int ledPin = 4;
 int brightness = 0;
