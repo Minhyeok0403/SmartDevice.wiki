@@ -1,3 +1,12 @@
+# 강의 내용 요약
+## ESP32 ADC 강의 자료
+## DAC(Digital-to-Analog Converter) 개요
+## PWM(Pulse Width Modulation) 개요
+
+
+
+
+
 # 실습 내용 및 과정
 > 아날로그 출력(PWM) 및 입력(ADC)을 활용하여 LED 밝기를 조절하는 실습 수행
 ## PWM 실습
