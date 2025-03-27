@@ -124,19 +124,52 @@ ESP32는 최대 16채널의 PWM 출력을 지원하며, 주로 LED 밝기 조절
 >ESP32의 PWM 기능은 LEDC(Low-Energy Digital Controller) 모듈을 사용하여 설정
 
 ##### PWM 설정 파라미터
-* 채널 번호: 0~15 (총 16개 PWM 채널)
-* 주파수: 1Hz ~ 40MHz
-* 분해능 (Resolution): 1~16비트 (기본 8비트 = 256단계)
-* 듀티 사이클: 0~100%
-* 출력 핀 (GPIO): 출력할 GPIO 지정
+* 채널 번호 : 0~15 (총 16개 PWM 채널)
+* 주파수 : 1Hz ~ 40MHz
+* 분해능 : 1~16비트 (기본 8비트 = 256단계)
+* 듀티 사이클 : 0~100%
+* 출력 핀 : 출력할 GPIO 지정
 * 타이머 설정: LEDC 타이머를 사용하여 주파수 및 분해능 설정
-* 
-* 
-* 
+
+모터 속도 제어 (PWM 활용)
+```
+#define MOTOR_PIN 18
+#define PWM_CHANNEL 1
+#define PWM_FREQUENCY 1000
+#define PWM_RESOLUTION 10 // 10비트 (0~1023)
+
+void setup() {
+    ledcSetup(PWM_CHANNEL, PWM_FREQUENCY, PWM_RESOLUTION);
+    ledcAttachPin(MOTOR_PIN, PWM_CHANNEL);
+}
+
+void loop() {
+    for (int speed = 0; speed <= 1023; speed += 10) {
+        ledcWrite(PWM_CHANNEL, speed);
+        delay(50);
+    }
+    for (int speed = 1023; speed >= 0; speed -= 10) {
+        ledcWrite(PWM_CHANNEL, speed);
+        delay(50);
+    }
+}
+```
+설명
+* `ledcSetup()`을 이용해 주파수를 1000Hz, 분해능을 10비트(1024단계)로 설정
+* 듀티 사이클을 변경하여 모터 속도를 조절
+* `ledcWrite()`를 사용해 모터 속도를 점진적으로 증가/감소
 
 #### PWM 활용 사례
+1. LED 밝기 조절 - LED의 밝기를 부드럽게 변경
+2. 모터 속도 제어 - 듀티 사이클을 조절하여 DC 모터의 속도를 제어
+3. 부저 사운드 생성 - 주파수를 변경하여 다양한 음을 생성
+4. 서보 모터 제어 - PWM을 사용하여 각도를 조절
 
 #### 주의사항 및 결론
+* PWM 주파수 선택 시, 모터나 LED의 특성에 맞게 조정해야 함
+* Wi-Fi 사용 시 ADC2 핀과 PWM 간 충돌 가능성이 있음
+
+>ESP32의 PWM 기능은 LED 제어, 모터 제어, 오디오 출력 등 다양한 응용이 가능하며, 최대 16채널을 독립적으로 제어할 수 있어 다채널 PWM이 필요한 프로젝트에서 매우 유용
 
 
 ## DAC와 PWM 비교
@@ -150,11 +183,14 @@ ESP32는 최대 16채널의 PWM 출력을 지원하며, 주로 LED 밝기 조절
 사용 예 | 오디오 출력, 정밀 신호 생성 | 모터 속도 제어, LED 밝기 조절
 필터 필요 여부 | 불필요 | 저역통과 필터 필요
 
-* 사용 추천:
+🔹 사용 추천:
 
-DAC 사용 → 부드러운 아날로그 출력이 필요한 경우 (오디오, 정밀 전압 조절)
-PWM 사용 → 스위칭 방식이 효율적인 경우 (모터, LED 제어)
+* DAC 사용 → 부드러운 아날로그 출력이 필요한 경우 (오디오, 정밀 전압 조절)
+* PWM 사용 → 스위칭 방식이 효율적인 경우 (모터, LED 제어)
 
+>PWM은 모터 및 LED 제어 등 빠른 ON/OFF 전환이 필요한 경우 더 효율적<br>
+DAC는 간단한 아날로그 신호 출력에 유용하며, PWM보다 부드러운 신호를 생성<br>
+프로젝트 목적에 맞게 DAC과 PWM을 적절히 선택하여 활용하는 것이 중요
 
 # 실습 내용 및 과정
 > 아날로그 출력(PWM) 및 입력(ADC)을 활용하여 LED 밝기를 조절하는 실습 수행
