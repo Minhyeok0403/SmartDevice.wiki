@@ -206,38 +206,6 @@ DAC는 간단한 아날로그 신호 출력에 유용하며, PWM보다 부드러
 <img src="https://github.com/user-attachments/assets/da18ed5b-d2ac-43c9-a141-bb639925f76b" width="800"/><br>
 
 ```
-const int potPin = 34;     // 가변저항이 연결된 핀
-const int ledPin = 4;      // LED가 연결된 핀
-
-void setup() {
-  // PWM 채널 설정 및 핀 연결
-  ledcAttach(4, 5000, 8);
-}
-
-void loop() {
-  int potValue = analogRead(potPin);                 // 가변저항 값 읽기 (0~4095)
-  int brightness = map(potValue, 0, 4095, 0, 255);   // 0~255로 매핑
-  ledcWrite(ledPin, brightness);                     // LED 밝기 설정
-  delay(10);
-}
-```
-## 가변 저항 실습
-
-> 가변 저항 값 입력을 이용하여 LED 밝기를 조절하는 실습.
-
-### 🔹 회로 연결
-* LED 모듈
-    * S: D4
-    * VCC: 3.3V
-    * GND: GND
-* 가변 저항 모듈
-    * S: D34
-    * VCC: 3.3V
-    * GND: GND  
-
-<img src="https://github.com/user-attachments/assets/bff62f7d-f9f8-474e-a9e9-4b6fcbafd44a" width = "800" > <br> 
-
-```
 const int ledPin = 4;
 int brightness = 0;
 
@@ -256,3 +224,71 @@ void loop() {
   }
 }
 ```
+### 실습 결과
+https://github.com/user-attachments/assets/dd99a5c0-f195-4934-ad4d-25c46450ed1b
+## 가변 저항 실습
+
+> 가변 저항 값 입력을 이용하여 LED 밝기를 조절하는 실습.
+
+### 🔹 회로 연결
+* LED 모듈
+    * S: D4
+    * VCC: 3.3V
+    * GND: GND
+* 가변 저항 모듈
+    * S: D34
+    * VCC: 3.3V
+    * GND: GND  
+
+<img src="https://github.com/user-attachments/assets/bff62f7d-f9f8-474e-a9e9-4b6fcbafd44a" width = "800" > <br> 
+
+```
+const int potPin = 34;     // 가변저항이 연결된 핀
+const int ledPin = 4;      // LED가 연결된 핀
+
+void setup() {
+  // PWM 채널 설정 및 핀 연결
+  ledcAttach(4, 5000, 8);
+}
+
+void loop() {
+  int potValue = analogRead(potPin);                 // 가변저항 값 읽기 (0~4095)
+  int brightness = map(potValue, 0, 4095, 0, 255);   // 0~255로 매핑
+  ledcWrite(ledPin, brightness);                     // LED 밝기 설정
+  delay(10);
+}
+```
+### 실습 결과
+
+https://github.com/user-attachments/assets/b1a72166-8038-459e-bbea-1e7c45d61db4
+
+
+
+
+
+## 실습 이후
+* ESP32의 보드매니저가 2.X 버전에서 3.X 버전으로 업데이트 되면서 함수의 동작이 바뀌고, 이전에 사용하던 함수와 다르게 변경되었다는 사실을 알게됨. 
+* <B> 변경 사항 </B><br>
+<br>
+<B> 버전 (2.x.x) </B><br>
+
+```
+ledcSetup(channel, freq, resolution);
+ledcAttachPin(pin, channel);
+ledcWrite(channel, value);
+```
+
+* `ledcSetup(channel, freq, resolution);`, `ledcAttachPin(pin, channel);` 두 함수를 통해 PWM 채널을 설정하고 핀에 할당했음.
+* `ledcWrite(channel, value);` 채널을 통해 PWM을 출력함.<br>
+<br>
+<B> 버전 (3.x.x) </B><br>
+
+```
+ledcAttach(pin, freq, resolution);
+ledcWrite(pin, value); 
+```
+
+* 이전 버전에서 두 함수를 통해 채널을 설정하고 핀에 할당하던 것을 `ledcAttach(pin, freq, resolution);`의 단일 함수를 사용해 핀에 주파수와 해상도를 직접 설정.(내부적으로 채널이 자동 할당)
+* `ledcWrite(pin, value)`으로 채널을 통해서가 아닌 바로 핀에 출력함.
+
+>이처럼 보드매니저가 업데이트 되면서 예제코드에 대한 정보가 변화하면서 실습에서 오류가 발생했음. 또한, ESP32 보드매니저 3.x는 더 간단한 코드 작성과 채널 관리 없이 핀 단위로 PWM을 제어 하려는 목적을 가지고 API를 변화 시켰다는 것을 알게됨.
