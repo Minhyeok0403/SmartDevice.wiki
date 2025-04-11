@@ -164,3 +164,5 @@ void loop() {
 
 }
 ```
+
+browser를 확인할 pc나 스마트폰 또한 같은 AP(HOT SPOT)를 연결해야함. 
