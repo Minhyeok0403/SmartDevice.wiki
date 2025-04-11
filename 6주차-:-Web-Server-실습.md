@@ -1,4 +1,8 @@
-![image](https://github.com/user-attachments/assets/7466fa8b-e8c8-43c8-a12f-839c5bde008f)
+
+<img src="https://github.com/user-attachments/assets/7466fa8b-e8c8-43c8-a12f-839c5bde008f" width="1000">
+
+https://github.com/user-attachments/assets/06808512-9734-4786-8e19-439c56e7a2a1
+
 
 ```
 #include <WiFi.h>        // WiFi 라이브러리를 포함합니다.
