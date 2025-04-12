@@ -120,7 +120,7 @@ LiteSpeed | 고성능, 유료와 무료 버전 있음
 const char* ssid = "MH_iPhone";
 const char* password = "1234";
 ```
-3. 코드 업로드 후 브라우저 접속해 메세지 확인
+3. 코드 업로드 후 시리얼 모니터에 보이는 IP주소로 브라우저 접속해 메세지 확인
 
 - **예제 코드**
 ```
@@ -183,7 +183,7 @@ void loop() {
 const char* ssid = "MH_iPhone";
 const char* password = "1234";
 ```
-3. 코드 업로드 후 브라우저 접속해 ESP32의 LED 제어
+3. 코드 업로드 후 시리얼 모니터에 보이는 IP주소로 브라우저 접속해 ESP32의 LED 제어
 
 - **예제 코드**
 ```
@@ -309,9 +309,17 @@ void loop() {
 ```
 > 자세한 [코드 설명](https://github.com/dhryu60/SmartDevice_2025-1/wiki/6%EC%A3%BC%EC%B0%A8_%EC%B0%B8%EA%B3%A0-:--%EB%82%B4%EC%9E%A5-LED%EB%A5%BC-%EC%A0%9C%EC%96%B4%ED%95%98%EB%8A%94-%EC%9B%B9%EC%84%9C%EB%B2%84)
 - **실습 결과**
+
 https://github.com/user-attachments/assets/06808512-9734-4786-8e19-439c56e7a2a1
 
 
 
 ### 실습 이후
-browser를 확인할 pc나 스마트폰 또한 같은 AP(HOT SPOT)를 연결해야함. 
+- ESP32에 Wi-Fi를 연결하는 것은 물론 browser를 확인할 pc나 스마트폰 또한 같은 Wi-Fi(HOT SPOT)를 연결해야 함
+→ 브라우저에 접속할 PC/스마트폰이 ESP32에 활성화 시킨 Wi-Fi와 다르면 IP주소에 접근할 수 없음
+- iPhone 개인용 핫스팟 사용 시, "호환성 최대화" 활성화 해줘야 연결되는 것을 확인할 수 있음
+- 두 번째 실습 과정 중
+
+<img src="https://github.com/user-attachments/assets/3de00b50-32fa-4723-bef3-d076893901bc" height="200">
+
+위 기존 예제 속 라이브러리 원활히 작동되지 않아 `#include <ESPAsyncWebSrv.h>` 대신 #include <ESPAsyncWebServer.h>`의 라이브러리를 설치하여 실행하였더니 원활히 코드가 실행되었음.
