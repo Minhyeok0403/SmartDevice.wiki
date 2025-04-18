@@ -387,7 +387,12 @@ void loop(){
 
 6. 받은 URL 주소를 타고 들어가게 되면 외부에서도 IP에 접근할 수 있게 됨
 
-![image](https://github.com/user-attachments/assets/5de25b61-027b-4dc9-8d19-92c3b1cc5408)
+<img src = "https://github.com/user-attachments/assets/5de25b61-027b-4dc9-8d19-92c3b1cc5408" width = "70%">
+<img src = "https://github.com/user-attachments/assets/d2647af0-dd04-4b9a-9a68-81ec7a80c0a4" height = "600">
+
+>두 IP가 다른 이유는 같은 날 캡처하지 못해서 그렇습니다.
+
+
 
 ---
 ## 실습 이후
