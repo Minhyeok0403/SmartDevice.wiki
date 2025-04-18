@@ -1,3 +1,84 @@
+# 강의 내용
+## 1. IP 주소란?
+>IP 주소는 인터넷에 연결된 기기를 식별하기 위한 고유한 주소로, 두 가지 주요 형식이 존재
+
+- IPv4: 예를 들어 192.168.0.1과 같은 4개의 숫자 그룹으로 구성
+
+- IPv6: 예를 들어 2001:0db8:85a3:0000:0000:8a2e:0370:7334와 같은 16진수로 된 8개의 그룹으로 구성​
+
+### IP 주소의 종류
+
+1. 공인 IP 주소 (Public IP Address)
+
+    * 인터넷 서비스 제공업체(ISP)가 부여하며, 전 세계에서 고유하고, 인터넷 상에서 데이터를 주고받을 때 사용
+
+2. 사설 IP 주소 (Private IP Address)
+
+    * 가정이나 회사 등의 내부 네트워크에서 사용되며, 외부에서는 접근할 수 없음(예시: 192.168.x.x, 10.x.x.x​)
+
+### IP 주소 확인 방법
+
+- Windows: 명령 프롬프트에서 ipconfig 명령어 입력
+
+- macOS/Linux: 터미널에서 ifconfig 또는 ip a 명령어 입력
+
+- 웹사이트: whatismyip.com과 같은 사이트를 통해 공인 IP 확인​
+
+## 2. 서버 운영과 IP 주소
+- **고정 IP**
+
+    - 서버 운영 시 항상 동일한 IP 주소를 사용하여 외부에서의 접근이 용이
+
+    - 웹 서버나 원격 관리가 필요한 서버에 적합
+
+- **유동 IP**
+
+    - 인터넷 서비스 제공업체(ISP)가 주기적으로 변경하는 IP 주소
+
+    - 변경 시 외부에서의 접근이 어려움​
+
+### 유동 IP로 서버 운영
+
+- DDNS (Dynamic DNS): 유동 IP 주소가 변경될 때마다 자동으로 새로운 IP 주소를 도메인 이름에 연결해주는 서비스
+    - 예: myhome.ddns.net과 같은 도메인을 통해 언제든지 서버에 접속 가능
+
+### 사설 IP로 서버 운영
+- 내부 네트워크에서만 사용: 사설 IP를 사용하여 가정이나 회사 내부에서만 서버를 운영 가능
+    - 예: 내부 네트워크에서 192.168.1.10과 같은 사설 IP 주소로 서버에 접근​
+
+- 외부에서 사설 IP 서버에 접근하기
+   - 포트 포워딩 (Port Forwarding): 라우터에서 특정 포트를 외부에서 내부 네트워크의 특정 장치로 전달하도록 설정하는 방법
+        - 예: 외부에서 myhome.ddns.net:8080으로 접속하면 내부 네트워크의 192.168.1.10:8080으로 연결
+
+### 요약
+- IP 주소는 인터넷에 연결된 기기를 식별하는 고유한 주소로, 공인 IP와 사설 IP로 구분됨
+
+- 서버 운영 시 고정 IP는 외부에서의 접근이 용이하지만, 유동 IP를 사용할 경우 DDNS 서비스를 통해 해결 가능
+
+- 사설 IP를 사용하여 내부 네트워크에서만 서버를 운영하거나, 포트 포워딩을 통해 외부에서의 접근을 설정 가능
+
+# 실습 과정
+> DHT11 온습도 센서
+
+### 🔹준비물
+* ESP32
+* ESP32 확장 쉴드
+* DH11 센서 모듈
+
+### 🔹회로 연결
+* DH11 센서 모듈
+    * S(신호): D18
+    * VCC(전원): 3.3V
+    * GND(접지): GND
+<img src = "https://github.com/user-attachments/assets/4addc236-5bac-42b6-bff1-d1c9fd5f84f9" width="800">
+
+### 🔹라이브러리 설치
+* `DHT sensor library by Adafruit`
+* `Adafruit Unified Sensor`
+---
+## 1. Serial Monitor로 온습도 변화 확인 / Web Server에서 TEXT 기반 실습
+
+### 🔹**예제 코드**
 ```
 #include <WiFi.h>
 #include <AsyncTCP.h>
@@ -7,7 +88,7 @@
 
 // Wi-Fi 정보 입력
 const char* ssid = "MH_iPhone";
-const char* password = "alsgur12!";
+const char* password = "1234";
 
 // DHT 센서 설정
 #define DHTPIN 18
@@ -85,14 +166,21 @@ void loop() {
 }
 ```
 
+### 🔹실습 과정
+1. ESP32와 웹 서버 확인할 브라우저를 네트워크(Hot Spot)에 연결
+
+2. 위 예제 코드를 업로드하여 실행
+
+3. Arduino IDE의 시리얼 모니터와 주어진 웹 IP주소로 텍스트로 표현된 온습도 변화 확인
 
 ![image](https://github.com/user-attachments/assets/294b68f0-3bc5-4252-94e7-5f9e9808408c)
 
 
-ngrok config add-authtoken 본인 인증키
 
-ngrok http 172.20.10.3:80(웹IP 주소:서버 포트)
+---
+## 2. Web Server에서 HTML/CSS 적용 실습
 
+🔹 **예제 코드**
 ```
 #include <WiFi.h>
 #include <AsyncTCP.h>
@@ -102,7 +190,7 @@ ngrok http 172.20.10.3:80(웹IP 주소:서버 포트)
 
 // 실습 환경의 WIFI아이디와 비밀번호로 수정하세요.
 const char* ssid = "MH_iPhone";
-const char* password = "alsgur12!";
+const char* password = "1234";
 
 #define DHTPIN 18     // DHT 센서에 연결된 디지털 핀
 
@@ -271,12 +359,39 @@ void loop(){
 }
 ```
 
+### 🔹실습 과정
+1. ESP32와 웹 서버 확인할 브라우저를 네트워크(Hot Spot)에 연결
+
+2. 위 예제 코드를 업로드하여 실행
+
+3. 주어진 웹 IP주소로 HTML/CSS로 꾸며진 온습도 변화 확인
 
 ![image](https://github.com/user-attachments/assets/47617d81-4b34-4cff-89b4-045bf7144493)
 
 
-![image](https://github.com/user-attachments/assets/5a50b506-8e94-41cf-9f30-408b1ad4ed5d)
+---
+## 3. 로컬 서버를 외부 인터넷에 노출시켜 접속하는 실습(Ngrok)
 
+### 🔹실습 과정
+1. ESP32와 웹 서버 확인할 브라우저를 네트워크(Hot Spot)에 연결한 뒤 웹 서버에 비추고 싶은 예제 코드 업로드
+
+2. [Ngrok](https://ngrok.com/)사이트 접속 후 가입 후 [Download](https://ngrok.com/downloads/windows?tab=download)페이지에서 본인OS확인 후 다운로드, 압축
+
+3. 로그인 후 왼쪽 **Your Authtoken**에서 본인 인증키 받아 복사하기
+
+4. 방금 다운로드 받은 Ngrok.exe 실행파일을 실행하여 ngrok config add-authtoken <본인 인증키>명령을 통해 저장시킴
+
+5. 이후 ngrok http 웹IP 주소:서버 포트(ex : 172.20.10.3:80) 입력
+
+<img src = "https://github.com/user-attachments/assets/5a50b506-8e94-41cf-9f30-408b1ad4ed5d" width = "800">
+
+6. 받은 URL 주소를 타고 들어가게 되면 외부에서도 IP에 접근할 수 있게 됨
 
 ![image](https://github.com/user-attachments/assets/5de25b61-027b-4dc9-8d19-92c3b1cc5408)
+
+---
+## 실습 이후
+- 웹 서버에서 글자 깨짐 현상이 발생했다면 `request->send(200, "text/plain;", msg);`에서 `charset=utf-8`을 추가하여 `request->send(200, "text/plain; charset=utf-8", msg);`변경하여 글자 깨짐 현상 극복
+- ngrok.exe 실행한 후 인증키 저장을 하는 과정 중 오류가 뜬다면, 파일 다운로드 후 압축했는지 확인하고, 재부팅 하다보면 저장됨
+- 인증키 저장한 뒤 `ngrok tcp 172.20.10.3:80`를 입력했는데 오류가 발생, ngrok 사이트 해외 결제 가능 카드 등록하여 이용하라고 하는데, 본인 해외 결제 카드가 없다면 `ngrok http 172.20.10.3:80`를 입력하여 카드 등록없이 ngrok을 통해 IP주소를 받을 수 있음
 
