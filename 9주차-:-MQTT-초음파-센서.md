@@ -266,7 +266,14 @@ float readUltrasonicSensor() {
 }
 ```
 
+#### **실습 과정**
+1. 위 라이브러리 설치 후 코드에 ssid와 passward입력 후 업로드
+
+2. MQTT Explorer 설치 후 실행
+
 ![image](https://github.com/user-attachments/assets/138af8e0-55b5-466a-99f4-bf6216648153)
+
+3. Host에 `test.mosquitto.org` , port에 1883 입력 후 connect 후 결과 확인
 
 
 #### **실습결과**
@@ -275,16 +282,17 @@ https://github.com/user-attachments/assets/18a892f8-175e-4ed5-9589-8fe97039db13
 
 
 
+## 실습 3 (능동 부저 제어)
+**준비물**
+* ESP32
+* ESP32 확장 쉴드
+* 능동 부저
+
+**회로 연결**
+![image](https://github.com/user-attachments/assets/e5380429-c1e4-4de1-8a52-96dc6c7d4a13)
 
 
-
-
-
-
-
-
-
-
+#### **실습 코드**
 ```
 const int buzzerPin = 2; //led 핀 번호 설절
  
@@ -300,14 +308,22 @@ void loop (){
 }
 ```
 
-
-
+#### **실습 결과**
 https://github.com/user-attachments/assets/efd19042-842c-42c1-b3cc-e671d5ec0fbd
 
 
 
+## 실습 4 (능동 부저 제어, Subscriber 만들기)
+>실습 3과 동일한 준비물과 회로 연결
+
+**동작 설명**
+* 능동 부저는 전기 신호만 주면 소리가 나는 장치
+**MQTT Subscriber**
+* 토픽: "user1/esp32/buzzer" 구독
+* 콜백 함수 등록: 메시지 수신시 부저 켜기/끄기 제어
 
 
+#### **실습 코드**
 ```
 #include <WiFi.h>
 #include <PubSubClient.h>
@@ -403,9 +419,14 @@ void reconnect(){
 }
 ```
 
+#### **실습 과정**
+1. 위 코드에 ssid, passward 입력 후 업로드
+
 ![image](https://github.com/user-attachments/assets/f47fdd69-8a60-498d-b551-9024af9a5a83)
 
+2. MQTT Explorer에서 Host와 port에 각각 `test.mosquitto.org`, `1883` 입력 후 connect
 
+3. Topic에 `user1/esp32/buzzer`을 입력하고 0(꺼짐), 1(켜짐)을 입력해보며 결과 확인
 
-
+#### **실습 결과**
 https://github.com/user-attachments/assets/7b0ce412-0550-4e02-a26a-fa08be383b49
