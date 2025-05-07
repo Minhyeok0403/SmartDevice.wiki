@@ -7,3 +7,4 @@ SmartDevice 실습
 * [5주차 : ESP32 블루투스 통신](https://github.com/Minhyeok0403/SmartDevice/wiki/5%EC%A3%BC%EC%B0%A8-:-ESP32-%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4-%ED%86%B5%EC%8B%A0)
 * [6주차 : ESP32 Web Server](https://github.com/Minhyeok0403/SmartDevice/wiki/6%EC%A3%BC%EC%B0%A8-:-ESP32-Web-Server)
 * [7주차 : ESP32 Web Server (IP)](https://github.com/Minhyeok0403/SmartDevice/wiki/7%EC%A3%BC%EC%B0%A8-:-ESP32-Web-Server-(IP))
+* [8주차 : MQTT 초음파 센서](https://github.com/Minhyeok0403/SmartDevice/wiki/8%EC%A3%BC%EC%B0%A8-:-MQTT-%EC%B4%88%EC%9D%8C%ED%8C%8C-%EC%84%BC%EC%84%9C)
