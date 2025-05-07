@@ -266,5 +266,146 @@ float readUltrasonicSensor() {
 }
 ```
 
-#### **실습결과**
+![image](https://github.com/user-attachments/assets/138af8e0-55b5-466a-99f4-bf6216648153)
 
+
+#### **실습결과**
+https://github.com/user-attachments/assets/18a892f8-175e-4ed5-9589-8fe97039db13
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+```
+const int buzzerPin = 2; //led 핀 번호 설절
+ 
+void setup (){
+  pinMode (buzzerPin,OUTPUT );//buzzerPin 을 출력으로 설정
+}
+ 
+void loop (){
+  digitalWrite (buzzerPin, HIGH ); //buzzerPin 에 HIGH 값 쓰기
+  delay (500 ); // 0.5 초 기다리기
+  digitalWrite (buzzerPin, LOW ); //buzzerPin 에 LOW 값 쓰기
+  delay (1000 ); // 1 초 기다리기
+}
+```
+
+
+
+https://github.com/user-attachments/assets/efd19042-842c-42c1-b3cc-e671d5ec0fbd
+
+
+
+
+
+```
+#include <WiFi.h>
+#include <PubSubClient.h>
+ 
+// 다음 변수들을 당신의 SSID와 비밀번호로 대체하세요.
+const char* ssid = "여기에_당신의_SSID_입력";
+const char* password = "여기에_당신의_비밀번호_입력";
+
+// MQTT 브로커 IP 주소를 여기에 입력하세요 (예: "192.168.1.144")
+const char* mqtt_server = "test.mosquitto.org";
+const int mqttPort = 1883 ;
+const char * mqttTopic = "user1/esp32/buzzer"; // 사용자에 맞게 변경
+const int buzzerPin = 2 ; // 부저에 연결된 GPIO 핀 번호
+ 
+WiFiClient espClient;
+PubSubClient client(espClient);
+
+void setup_wifi() {
+  delay(10);
+  // Wi-Fi 네트워크에 연결 시작
+  Serial.println();
+  Serial.print("연결 중인 Wi-Fi: ");
+  Serial.println(ssid);
+
+  WiFi.begin(ssid, password);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("Wi-Fi 연결됨");
+  Serial.println("IP 주소: ");
+  Serial.println(WiFi.localIP());
+}
+ 
+void setup(){
+    // 시리얼 통신 초기화
+  Serial.begin(115200);
+  // Wi-Fi 연결 설정
+  setup_wifi();
+
+  client.setServer(mqtt_server, mqttPort);
+  client.setCallback(callback);
+ 
+  // 부저 핀을 출력 모드로 설정
+  pinMode(buzzerPin,OUTPUT);
+}
+ 
+void loop(){
+  if(!client.connected()){
+    reconnect();
+  }
+  client.loop();//MQTT 클라이언트를 유지하기 위해 호출
+}
+ 
+void callback(char*topic , byte *payload , unsigned int length){
+  Serial.print("Receivedmessage: ");
+  Serial.print(topic);
+  Serial.print(" ");
+  for(int i = 0 ; i <length;i++){
+    Serial.print((char)payload[i]);
+  }
+  Serial.println();
+ 
+  if(strcmp(topic, mqttTopic)== 0){
+    if(payload[0] == '1'){
+     // 부저를 켜는 코드 작성
+     digitalWrite(buzzerPin, HIGH); 
+    }else if(payload[0] == '0'){
+     // 부저를 끄는 코드 작성
+     digitalWrite(buzzerPin, LOW); 
+    }
+  }
+}
+ 
+void reconnect(){
+  while(!client.connected()){
+    Serial.print("Connectingto MQTT Broker...");
+   String clientId = "ESP32Client-";
+   clientId += String(random(0xffff), HEX);
+    if(client.connect(clientId.c_str())){
+     Serial.println("Connected to MQTT Broker");
+     client.subscribe(mqttTopic);
+    }else {
+     Serial.print("Failed, rc=");
+     Serial.print(client.state());
+     Serial.println("Retrying in 5 seconds...");
+     delay(5000);
+    }
+  }
+}
+```
+
+![image](https://github.com/user-attachments/assets/f47fdd69-8a60-498d-b551-9024af9a5a83)
+
+
+
+
+https://github.com/user-attachments/assets/7b0ce412-0550-4e02-a26a-fa08be383b49
