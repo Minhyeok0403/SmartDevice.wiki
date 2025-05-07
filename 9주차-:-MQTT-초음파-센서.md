@@ -433,6 +433,6 @@ https://github.com/user-attachments/assets/7b0ce412-0550-4e02-a26a-fa08be383b49
 
 ---
 ### 실습 이후
-* SSID와 PASSWARD 일치하는 지 잘 확인해야 함.
+* SSID와 PASSWARD 일치하는 지, 회로 연결이 제대로 잘 되어있는 지 잘 확인해야 함.
 * MQTT Explorer에서 Host와 port를 잘 확인하여 맞게 입력해야 함.
 * MQTT Explorer로 실습하는 경우 결과를 확인할 때, `user1/esp32/ultra` 또는 `user1/esp32/buzzer`를 찾아 확인해야 함.
