@@ -277,7 +277,8 @@ void loop() {
 
 3. Firebase database에서 ledState를 0/1로 제어하면서 내장 LED 변화 확인
 
-**실습 결과**<br>
+**실습 결과**
+
 https://github.com/user-attachments/assets/b820e4e3-8090-42d9-bccc-d5876f8f79b2
 
 
@@ -311,7 +312,8 @@ void loop() {
 3. 시리얼 모니터에서 조도 센서를 가리거나 다시 비춰줄 때 값이 변화하는 것을 확인
 
 
-**실습 결과**<br>
+**실습 결과**
+
 https://github.com/user-attachments/assets/b5fb9c2e-eeb3-419b-9245-297e61fcd432
 
 
