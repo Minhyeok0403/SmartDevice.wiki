@@ -70,12 +70,16 @@
 - PC에서 HTML, CSS, JavaScript로 웹사이트 개발
 
 **2단계: Firebase CLI로 초기화**
-```firebase init```
+```
+firebase init
+```
 - `public` 폴더 설정 -> 여기에 웹사이트 파일 넣음
 - 기존 Firebase 프로젝트와 연동
 
 **3단계: 배포**
-```firebase deploy```
+```
+firebase deploy
+```
 - `public/index.html` 기준으로 전체 사이트가 Firebase Hosting으로 배포
 - **결과:** `http://your-project-id.web.app` 주소에서 접속 가능
 
