@@ -174,9 +174,9 @@ https://github.com/user-attachments/assets/b5fb9c2e-eeb3-419b-9245-297e61fcd432
 
 ## 실습 5
 
-![image](https://github.com/user-attachments/assets/4ac3cdee-b51a-4e39-a361-9d301fcc1336)
+![image](https://github.com/user-attachments/assets/99d122da-bdae-410c-a970-f21fe8bff9ce)
 
-
+Hosting URL: https://esp32-light-sensor-f53ef.web.app
 
 ---
 
