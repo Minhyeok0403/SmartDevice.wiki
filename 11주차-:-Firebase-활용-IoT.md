@@ -123,16 +123,23 @@ firebase deploy
 - 빛 감지 센서
 - Firebase 계정 (구글 아이디 사용)
 
+### 회로 연결
+![image](https://github.com/user-attachments/assets/312fcccc-160a-4696-b10f-6d0fcdc7b942)
+
+
 ### Firebase 프로젝트 설정
 **(1) 프로젝트 생성**
 - https://console.firebase.google.com/ 접속
 - ‘프로젝트 만들기’ 클릭 → 프로젝트 이름 설정 → 기본 설정 완료
+
 **(2) Realtime Database 생성**
 - 메뉴에서 ‘Build > Realtime Database’ 선택
 - 테스트 모드로 설정
 - 데이터베이스 URL 복사
+
 **(3) 인증(Authentication)**
 - 익명(Anonymous) 로그인 설정을 활성화
+
 **(4) 웹 API 키 확인**
 - 프로젝트 설정 > 일반 탭 > 웹 API 키 복사
 
@@ -167,6 +174,7 @@ https://github.com/user-attachments/assets/b5fb9c2e-eeb3-419b-9245-297e61fcd432
 
 
 
+---
 
 ## 실습 이후
 
