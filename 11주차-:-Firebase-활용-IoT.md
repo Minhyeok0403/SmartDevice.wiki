@@ -146,7 +146,127 @@ firebase deploy
 ## 실습 1
 
 
+**실습 코드**
+```
+#include <WiFi.h>
+#include <FirebaseESP32.h>
 
+//Provide the token generation process info.
+#include "addons/TokenHelper.h"
+//Provide the RTDB payload printing info and other helper functions.
+#include "addons/RTDBHelper.h"
+
+// Firebase 설정
+#define FIREBASE_HOST "your_firebase_host"
+#define FIREBASE_AUTH "your_firebase_auth"
+#define WIFI_SSID "your_wifi_ssid"
+#define WIFI_PASSWORD "your_wifi_password"
+
+// 내장 LED 핀 설정
+#define LED_PIN 2
+
+// Firebase 객체 생성
+FirebaseData firebaseData;
+
+FirebaseAuth auth;
+FirebaseConfig config;
+bool signupOK = false;
+unsigned long sendDataPrevMillis = 0;
+
+void setup_wifi() {
+  delay(10);
+  // Wi-Fi 네트워크에 연결 시작
+  Serial.println();
+  Serial.print("연결 중인 Wi-Fi: ");
+  Serial.println(WIFI_SSID);
+
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("Wi-Fi 연결됨");
+  Serial.println("IP 주소: ");
+  Serial.println(WiFi.localIP());
+}
+
+void setup() {
+  // 시리얼 통신 초기화
+  Serial.begin(115200);
+
+  // WiFi 연결
+  setup_wifi();
+
+  // API 키를 할당합니다.(필수)
+  config.api_key = FIREBASE_AUTH;
+
+  //RTDB URL을 할당합니다.(필수)
+  config.database_url = FIREBASE_HOST;
+
+  /* Sign up */
+  if (Firebase.signUp(&config, &auth, "", "")){
+    Serial.println("ok");
+    signupOK = true;
+  }
+  else{
+    Serial.printf("%s\n", config.signer.signupError.message.c_str());
+  }
+
+  // 긴 실행 시간이 필요한 토큰 생성 작업을 위한 콜백 함수를 할당합니다.
+  config.token_status_callback = tokenStatusCallback; 
+
+  Firebase.begin(&config, &auth);
+  Firebase.reconnectWiFi(true);
+  // 내장 LED 핀 설정
+  pinMode(LED_PIN, OUTPUT);
+
+  // "/ledState" 경로를 0으로 초기화
+  if (Firebase.ready() && signupOK)
+  {
+    if (Firebase.setInt(firebaseData, "/ledState", 0)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + firebaseData.dataPath());
+      Serial.println("TYPE: " + firebaseData.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + firebaseData.errorReason());
+    }
+  }
+}
+void loop() {
+  // Firebase.ready() 함수는 인증 작업을 처리하기 위해 반복적으로 호출되어야 합니다.
+  if (Firebase.ready() && signupOK && \
+  (millis() - sendDataPrevMillis > 2000 || sendDataPrevMillis == 0))
+  {
+    sendDataPrevMillis = millis();
+
+    // Firebase에서 LED 상태 가져오기
+    int ledState = 0;
+    if (Firebase.getInt(firebaseData, "/ledState")) {
+      if (firebaseData.dataType() == "int") {
+        ledState = firebaseData.intData();
+        Serial.println(ledState);
+        if (ledState == 1) {
+          digitalWrite(LED_PIN, HIGH);
+        } else {
+          digitalWrite(LED_PIN, LOW);
+        }
+      }
+    }
+    else {
+        Serial.println(firebaseData.errorReason());
+    }
+  }
+}
+```
+
+
+
+**실습 결과**
 https://github.com/user-attachments/assets/b820e4e3-8090-42d9-bccc-d5876f8f79b2
 
 
@@ -155,7 +275,26 @@ https://github.com/user-attachments/assets/b820e4e3-8090-42d9-bccc-d5876f8f79b2
 ## 실습 2
 
 
+**실습 코드**
+```
+int sensorPin = 34;
+int value = 0;
 
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  value = analogRead(sensorPin);
+
+  Serial.println(value);
+
+  delay(500);
+}
+```
+
+
+**실습 결과**
 https://github.com/user-attachments/assets/b5fb9c2e-eeb3-419b-9245-297e61fcd432
 
 
@@ -163,17 +302,159 @@ https://github.com/user-attachments/assets/b5fb9c2e-eeb3-419b-9245-297e61fcd432
 
 ## 실습 3
 
+
+**실습 코드**
+```
+#include <WiFi.h>
+#include <FirebaseESP32.h>
+
+// 토큰 생성 프로세스 정보 제공
+#include "addons/TokenHelper.h"
+// RTDB 페이로드 출력 정보 및 기타 도움 함수 제공
+#include "addons/RTDBHelper.h"
+
+// Firebase 설정
+#define FIREBASE_HOST "https://esp32-light-sensor-f53ef-default-rtdb.firebaseio.com/"  //"https://esp32-light-sensor-49d0d-default-rtdb.firebaseio.com/"
+#define FIREBASE_AUTH "AIzaSyDrJa0Qa7hLSShla3b2ExdgkTgaJ26prOw"  //"AIzaSyDpwhvYS26vq2UowbTusA502vJucotAPMI"
+#define WIFI_SSID "MH_iPhone"
+#define WIFI_PASSWORD "alsgur12!"
+
+
+// Firebase 객체 정의
+FirebaseData fbdo;
+FirebaseAuth auth;
+FirebaseConfig config;
+bool signupOK = false;
+
+// 데이터베이스 주 경로
+String databasePath = "/room1";
+String sensorPath = "/lightsensor";
+String timePath = "/timestamp";
+
+/// 부모 노드 (현재 시간 정보로 매 루프마다 업데이트)
+String parentPath;
+
+int timestamp;
+FirebaseJson json;
+
+const char* ntpServer = "pool.ntp.org";
+
+// 빛 센서 핀
+int sensorPin = 34;
+
+// 타이머 변수 (새로운 측정 값을 20초마다 전송)
+unsigned long sendDataPrevMillis = 0;
+unsigned long timerDelay = 60000;  //1 minutes
+
+// WiFi 초기화
+void setup_wifi() {
+  delay(10);
+  // Wi-Fi 네트워크에 연결 시작
+  Serial.println();
+  Serial.print("연결 중인 Wi-Fi: ");
+  Serial.println(WIFI_SSID);
+
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("Wi-Fi 연결됨");
+  Serial.println("IP 주소: ");
+  Serial.println(WiFi.localIP());
+}
+// 현재 epoch 시간을 가져오는 함수
+unsigned long getTime() {
+  time_t now;
+  struct tm timeinfo;
+  if (!getLocalTime(&timeinfo)) {
+    //Serial.println("Failed to obtain time");
+    return (0);
+  }
+  time(&now);
+  return now;
+}
+
+void setup() {
+  Serial.begin(115200);
+
+  // WiFi 연결
+  setup_wifi();
+  configTime(0, 0, ntpServer);
+
+  // API 키 할당 (필수)
+  config.api_key = FIREBASE_AUTH;
+
+  // RTDB URL 할당 (필수)
+  config.database_url = FIREBASE_HOST;
+
+  Firebase.reconnectWiFi(true);
+  fbdo.setResponseSize(4096);
+
+  /* 회원 가입 */
+  if (Firebase.signUp(&config, &auth, "", "")) {
+    Serial.println("ok");
+    signupOK = true;
+  } else {
+    Serial.printf("%s\n", config.signer.signupError.message.c_str());
+  }
+
+  // 장기 실행 토큰 생성 작업에 대한 콜백 함수 할당
+  config.token_status_callback = tokenStatusCallback;
+
+  // 토큰 생성 최대 재시도 횟수 할당
+  config.max_token_generation_retry = 5;
+
+  // Firebase 인증 및 설정과 함께 라이브러리 초기화
+  Firebase.begin(&config, &auth);
+}
+
+void loop() {
+
+  // Send new readings to database
+  if (Firebase.ready() && signupOK
+      && (millis() - sendDataPrevMillis > timerDelay
+          || sendDataPrevMillis == 0)) {
+    sendDataPrevMillis = millis();
+
+    // 현재 타임스탬프 가져오기
+    timestamp = getTime();
+    Serial.print("time: ");
+    Serial.println(timestamp);
+
+    parentPath = databasePath + "/" + String(timestamp);
+
+    json.set(sensorPath.c_str(), String(analogRead(sensorPin)));
+    json.set(timePath, String(timestamp));
+    Serial.println("Set json... ");
+    if (Firebase.setJSON(fbdo, parentPath.c_str(), json))
+      Serial.println("ok");
+    else
+      Serial.println(fbdo.errorReason());
+  }
+}
+```
+
+
+**실습 결과**
 ![image](https://github.com/user-attachments/assets/8bc4c04b-cd15-41f6-a3f2-c3153fd4028f)
 
 
 
 ## 실습 4
 
+
+**실습 결과**
 ![image](https://github.com/user-attachments/assets/88151e16-b0a0-4d29-be79-34dcbec7f35f)
 
 
 ## 실습 5
 
+
+**실습 결과**
 ![image](https://github.com/user-attachments/assets/99d122da-bdae-410c-a970-f21fe8bff9ce)
 
 Hosting URL: https://esp32-light-sensor-f53ef.web.app
@@ -181,4 +462,9 @@ Hosting URL: https://esp32-light-sensor-f53ef.web.app
 ---
 
 ## 실습 이후
+CLI 실습 중 GitHub의 repository와 연결하여 할 수 있지만 반복된 실패로 GitHub와 연결을 하지 않는 호스팅 설정 이후 URL을 받아 실습 진행
+
+
+첫 번째 실습 과정 중에서 `if (Firebase.RTDB.getInt(&firebaseData, "/ledState"))` 이와 같은 부분과 set 부분을 `if (Firebase.setInt(firebaseData, "/ledState", 0))` 이와 같이 `RTDB`와 참조(&)를 제거하고 실행하니 정상적으로 코드가 작동하는 것을 확인
+
 
