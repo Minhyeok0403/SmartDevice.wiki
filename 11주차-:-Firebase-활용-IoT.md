@@ -174,6 +174,7 @@ https://github.com/user-attachments/assets/b5fb9c2e-eeb3-419b-9245-297e61fcd432
 
 ## 실습 5
 
+![image](https://github.com/user-attachments/assets/4ac3cdee-b51a-4e39-a361-9d301fcc1336)
 
 
 
