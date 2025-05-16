@@ -143,8 +143,13 @@ firebase deploy
 **(4) 웹 API 키 확인**
 - 프로젝트 설정 > 일반 탭 > 웹 API 키 복사
 
-## 실습 1
+#### 라이브러리 설치
+<img src ="https://github.com/user-attachments/assets/25db8714-7026-4f2c-9541-ae06e4797827" height="500">
 
+- `Firebase ESP32 Client by Mobizt` 라이브러리를 설치
+
+## 실습 1
+- Firebase의 ledState값에 따라 ESP32의 내장 LED가 켜지거나 꺼짐을 확인
 
 **실습 코드**
 ```
@@ -264,16 +269,20 @@ void loop() {
 }
 ```
 
+### 실습 과정
 
+1. 프로젝트 생성과 라이브러리 설치, 회로 연결을 확인
 
-**실습 결과**
+2. 위 실습코드를 실행
+
+3. Firebase database에서 ledState를 0/1로 제어하면서 내장 LED 변화 확인
+
+**실습 결과**<br>
 https://github.com/user-attachments/assets/b820e4e3-8090-42d9-bccc-d5876f8f79b2
 
 
-
-
 ## 실습 2
-
+- 조도 센서로 인한 값의 변화를 시리얼 모니터로 확인
 
 **실습 코드**
 ```
@@ -293,15 +302,21 @@ void loop() {
 }
 ```
 
+### 실습 과정
 
-**실습 결과**
+1. 프로젝트 생성과 라이브러리 설치, 회로 연결을 확인
+
+2. 위 실습 코드를 실행
+
+3. 시리얼 모니터에서 조도 센서를 가리거나 다시 비춰줄 때 값이 변화하는 것을 확인
+
+
+**실습 결과**<br>
 https://github.com/user-attachments/assets/b5fb9c2e-eeb3-419b-9245-297e61fcd432
 
 
-
-
 ## 실습 3
-
+- ESP32의 타임스탬프를 사용하여 Firebase 실시간 데이터베이스에 데이터 로깅하는 법
 
 **실습 코드**
 ```
@@ -438,33 +453,225 @@ void loop() {
 }
 ```
 
+### 실습 과정
+
+1. 프로젝트 생성과 라이브러리 설치, 회로 연결을 확인
+
+2. 위 실습 코드를 실행
+
+3. Firebase database에서 room1폴더에 일정시간마다 실시간으로 새로운 노드가 생기는 것을 확인
 
 **실습 결과**
 ![image](https://github.com/user-attachments/assets/8bc4c04b-cd15-41f6-a3f2-c3153fd4028f)
 
-
-
 ## 실습 4
+- EPS32에 시간대별로 저장된 빛 센서의 변화량을 실시간으로 표시해 주는 앱
 
+**실습 앱(HTML) 코드**
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>ESP 데이터 기록 Firebase 앱</title>
+    <style>
+        #chart_div {
+            width: 1200px;
+            height: 500px;
+        }
+
+        #gauge_div {
+            height: 300px;
+        }
+
+        div {
+            display: table;
+            margin-right: auto;
+            margin-left: auto;
+        }
+    </style>
+    <!-- Firebase SDK 포함 -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+
+    <!-- 필요한 Firebase 기능만 포함 -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script>
+    // 웹 앱의 Firebase 구성
+ const firebaseConfig = {
+    apiKey: "AIzaSyDrJa0Qa7hLSShla3b2ExdgkTgaJ26prOw",
+    authDomain: "esp32-light-sensor-f53ef.firebaseapp.com",
+    databaseURL: "https://esp32-light-sensor-f53ef-default-rtdb.firebaseio.com/",
+    projectId: "esp32-light-sensor-f53ef",
+    storageBucket: "esp32-light-sensor-f53ef.firebasestorage.app",
+    messagingSenderId: "303755532549",
+    appId: "1:303755532549:web:ce5d5b2862d87f2dc0bf6c"
+  };
+
+    // Firebase 초기화
+firebase.initializeApp(firebaseConfig);
+
+    // 인증과 데이터베이스 참조 생성
+    const auth = firebase.auth();
+    const db = firebase.database();
+    </script>
+</head>
+<body>
+    <!-- 차트를 위한 컨테이너 -->
+    <div>
+        <div id="chart_div"></div>
+    </div>
+    <div>
+        <div id="gauge_div"></div>
+    </div>
+    <script type="text/javascript"
+            src="https://www.gstatic.com/charts/loader.js"></script>
+    <script>
+        // 현재 차트 패키지 로드
+        google.charts.load('current', {
+        packages: ['corechart', 'line', 'gauge'],
+        });
+		    // API가 로드되었을 때 콜백 함수 설정
+    google.charts.setOnLoadCallback(drawChart);
+
+    function drawChart() {
+    // 기본 값으로 데이터 객체 생성
+    let data = google.visualization.arrayToDataTable([
+    ['Time', 'Light Sensor'],
+    ["00:00", 0],
+    ]);
+
+    let gauge_data = google.visualization.arrayToDataTable([
+    ['Light Sensor'],
+    [0],
+    ]);
+
+    // 제목, 색상 등이 포함된 옵션 객체 생성
+    let options = {
+    max: 2048, //4096,
+    hAxis: {
+    //textPosition: 'none',
+    },
+    vAxis: {
+
+    },
+    };
+
+    // 차트 그리기
+    let chart = new google.visualization.LineChart(
+    document.getElementById('chart_div')
+    );
+    chart.draw(data, options);
+
+    let gauge_chart = new google.visualization.Gauge(
+        document.getElementById('gauge_div')
+    );
+    gauge_chart.draw(gauge_data, options);
+
+    // 데이터베이스 경로
+    var dbPath = 'room1';
+
+    // 데이터베이스 참조
+    var dbRef = firebase.database().ref(dbPath);
+
+    // 표시할 최대 데이터 행 수
+    let maxDatas = 50;
+
+    // 최신 측정값 가져와서 차트에 표시 (표시되는 측정값 수는 chartRange 값에 해당)
+    dbRef.orderByKey().limitToLast(maxDatas).on('child_added', snapshot =>{
+    var jsonData = snapshot.toJSON(); // 예: {lightsensor: 2502, timestamp:1641317355}
+
+    // 값 저장
+    var lightsensor = Number(jsonData.lightsensor);
+    var timestamp = epochToDateTime(jsonData.timestamp);
+
+    // 차트에 값 표시
+    if (data.getNumberOfRows() > maxDatas) {
+    data.removeRows(0, data.getNumberOfRows() - maxDatas);
+    }
+    data.addRow([timestamp, lightsensor]);
+    chart.draw(data, options);
+
+    gauge_data.setValue(0, 0, lightsensor);
+    gauge_chart.draw(gauge_data, options);
+    });
+    }
+    // 에포크 Time을 JavaScript Date 객체로 변환
+    function epochToJsDate(epochTime){
+    return new Date(epochTime*1000);
+    }
+
+    // Time을 사람이 읽을 수 있는 형식 (HH:MM)으로 변환
+    function epochToDateTime(epochTime) {
+    var epochDate = new Date(epochToJsDate(epochTime));
+    var dateTime =
+    ("00" + epochDate.getHours()).slice(-2) +
+    ":" +
+    ("00" + epochDate.getMinutes()).slice(-2);
+    return dateTime;
+    }
+    </script>
+</body>
+</html>
+```
+
+### 실습 과정
+
+1. 새로운 “ESP32-LIGHT-SENSOR” 프로젝트 생성, 이후 프로젝트의 앱 설정
+
+2. 앱 설정 시 나타나는 Script를 저장
+
+3. 실습3과 동일한 실습 (arduino)코드를 실행
+
+4. 저장한 script를 바탕으로 위 HTML 코드를 작성 후
+
+5. .HTML 파일을 브라우저를 통해 실행하여 실시간으로 변화하는 그래프 확인 
 
 **실습 결과**
 ![image](https://github.com/user-attachments/assets/88151e16-b0a0-4d29-be79-34dcbec7f35f)
 
 
 ## 실습 5
+- Firebase 웹 앱을 어디서나 접속하여 조회할 수 있도록 웹사이트 호스팅
 
+### 실습 과정
+
+1. [CLI](https://firebase.google.com/docs/cli?hl=ko)에서 CLI 실행 파일 다운로드
+
+![image](https://github.com/user-attachments/assets/25ce95ec-f2f7-4133-aa10-6ad4f3765255)
+
+2. CLI 실행 후 로그인이 완료되면 위와 같은 명령어를 통해 Working Directory를 설정
+
+3. `firebase projects:list`로 프로젝트 리스트를 확인
+
+![image](https://github.com/user-attachments/assets/0dedc0fd-d6b2-4ddb-a2d6-c78864c4221c)
+
+4. `firebase init` 명령어를 입력하여 Hosting 설정 진행
+
+`Use an existing project`와  `ESP32-LIGHT-SENSOR`을 선택하고
+
+![image](https://github.com/user-attachments/assets/5bffa32f-7502-4b89-93b0-1a4fc042ae74)
+
+기본값 설정으로 Hosting 설정 완료
+
+5. `index.html`을 `d:\project\public` 폴더로 복사
+
+6. `firebase deploy` 명령어를 사용해 `Hosting URL: https://esp32-light-sensor-f53ef.web.app` 이처럼 URL주소를 받아 웹 호스팅을 하여 결과 확인
 
 **실습 결과**
 ![image](https://github.com/user-attachments/assets/99d122da-bdae-410c-a970-f21fe8bff9ce)
 
-Hosting URL: https://esp32-light-sensor-f53ef.web.app
 
 ---
 
 ## 실습 이후
-CLI 실습 중 GitHub의 repository와 연결하여 할 수 있지만 반복된 실패로 GitHub와 연결을 하지 않는 호스팅 설정 이후 URL을 받아 실습 진행
+- 첫 번째 실습 과정 중에서 `if (Firebase.RTDB.getInt(&firebaseData, "/ledState"))` 이와 같은 부분과 set 부분을 `if (Firebase.setInt(firebaseData, "/ledState", 0))` 이와 같이 `RTDB`와 참조(&)를 제거하고 실행하니 정상적으로 코드가 작동하는 것을 확인
 
+- HTML코드에서 앱 설정 시 받은 Script 정보를 입력할 떄 `databaseURL: "https://esp32-light-sensor-f53ef-default-rtdb.firebaseio.com/"` 이와 같은 정보를 누락하여 정상적으로 데이터를 확인할 수 없었음
+- 또한, `const app = initializeApp(firebaseConfig);`의 코드를 `firebase.initializeApp(firebaseConfig);`로 형식의 변화를 주어 성공적으로 HTML을 실행하여 실시간 데이터를 그래프를 통해 확인할 수 있게됨
 
-첫 번째 실습 과정 중에서 `if (Firebase.RTDB.getInt(&firebaseData, "/ledState"))` 이와 같은 부분과 set 부분을 `if (Firebase.setInt(firebaseData, "/ledState", 0))` 이와 같이 `RTDB`와 참조(&)를 제거하고 실행하니 정상적으로 코드가 작동하는 것을 확인
-
-
+- CLI 실습 중 Hosting 설정 과정에서 GitHub의 repository와 연결하여 할 수 있지만 반복된 실패로 GitHub와 연결을 하지 않는 호스팅 설정 이후 GitHub에 자동 배포를 하지 않고 바로 Hosting URL을 받아 웹 호스팅에 성공할 수 있었음
