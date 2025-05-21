@@ -9,4 +9,4 @@ SmartDevice 실습
 * [7주차 : ESP32 Web Server (IP)](https://github.com/Minhyeok0403/SmartDevice/wiki/7%EC%A3%BC%EC%B0%A8-:-ESP32-Web-Server-(IP))
 * [9주차 : MQTT 초음파 센서](https://github.com/Minhyeok0403/SmartDevice/wiki/9%EC%A3%BC%EC%B0%A8-:-MQTT-%EC%B4%88%EC%9D%8C%ED%8C%8C-%EC%84%BC%EC%84%9C)
 * [11주차 : Firebase 활용 IoT](https://github.com/Minhyeok0403/SmartDevice/wiki/11%EC%A3%BC%EC%B0%A8-:-Firebase-%ED%99%9C%EC%9A%A9-IoT)
-* []()
+* [12주차 : Arduino Cloud](https://github.com/Minhyeok0403/SmartDevice/wiki/12%EC%A3%BC%EC%B0%A8:-Arduino-Cloud)
