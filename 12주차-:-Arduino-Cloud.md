@@ -129,7 +129,7 @@ void onLedStateChange()  {
 }
 ```
 
-7. 업로드를 하기 위해서는 `Create Agent`가 필요하다 아래 메시지 창에 `LEARN MORE` 또는  [(Create Agent]https://support.arduino.cc/hc/en-us/articles/360014869820-Install-the-Arduino-Cloud-Agent)에서 다운로드 하고 업로드를 시도
+7. 업로드를 하기 위해서는 `Create Agent`가 필요하다 아래 메시지 창에 `LEARN MORE` 또는  [Create Agent](https://support.arduino.cc/hc/en-us/articles/360014869820-Install-the-Arduino-Cloud-Agent)에서 다운로드 하고 업로드를 시도
 
 8. 업로드까지 완료 되었다면, 홈 화면에서 다시 왼쪽 메뉴의 `Dashboards` 클릭, 여기서 위젯을 만들 수 있음
 
