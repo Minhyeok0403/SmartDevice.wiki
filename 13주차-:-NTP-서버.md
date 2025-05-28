@@ -1,6 +1,6 @@
 # 강의 내용
 ### 1. OLED 디스플레이란?
-**OLED**(**Organic Light Emitting Diode**)는 자체 발광형 디스플레이로, 백라이트 없이도 선명한 화질과 얇은 두께, 낮은 전력 소모를 제공
+**OLED**(**Organic Light Emitting Diode**)는 자체 발광형 디스플레이로, 백라이트 없이도 선명한 화질과 얇은 두께, 낮은 전력 소모 제공
 
 * 일반적으로 사용되는 크기와 해상도
     * 크기: 0.96인치, 1.3인치, 1.5인치
@@ -43,7 +43,7 @@ Arduino IDE의 [**라이브러리 관리자**]를 열고, 위 두 가지를 검�
 
 # 실습 내용
 ### 학습 목표
-ESP32를 이용하여 NTP 서버로부터 시간 정보를 가져와 OLED 디스플레이에 표시하는 방법을 학습
+ESP32를 이용하여 NTP 서버로부터 시간 정보를 가져와 OLED 디스플레이에 표시하는 방법 학습
 
 ### 준비물
 - ESP32
@@ -55,6 +55,7 @@ ESP32를 이용하여 NTP 서버로부터 시간 정보를 가져와 OLED 디스
 
 **라이브러리**<BR>
 `Adafruit_SSD1306` 라이브러리와 `Adafruit_GFX` 라이브러리 두 가지 라이브러리를 설치
+
 ![image](https://github.com/user-attachments/assets/23a447ba-3d11-46a6-8aae-f9942c39b429)
 ![image](https://github.com/user-attachments/assets/5c1ea07f-e6b8-4755-8ef7-df89133dfb40)
 
@@ -231,9 +232,6 @@ void loop() {
   delay(1000);
 }
 ```
-
-
-
 
 ### 실습 결과
 <img src = "https://github.com/user-attachments/assets/bd055ad9-ed4b-4853-ae52-c09a7fac7d27" height = 600>
