@@ -12,3 +12,4 @@ SmartDevice 실습
 * [12주차 : Arduino Cloud](https://github.com/Minhyeok0403/SmartDevice/wiki/12%EC%A3%BC%EC%B0%A8-:-Arduino-Cloud)
 * [13주차 : NTP 서버](https://github.com/Minhyeok0403/SmartDevice/wiki/13%EC%A3%BC%EC%B0%A8-:-NTP-%EC%84%9C%EB%B2%84)
 * [14주차 : 공공데이터 활용](https://github.com/Minhyeok0403/SmartDevice/wiki/14%EC%A3%BC%EC%B0%A8-:-%EA%B3%B5%EA%B3%B5%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%99%9C%EC%9A%A9)
+* [15주차 : 카카오톡 활용 ESP32](https://github.com/Minhyeok0403/SmartDevice/wiki/15%EC%A3%BC%EC%B0%A8-:-%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%86%A1-%ED%99%9C%EC%9A%A9-ESP32)
